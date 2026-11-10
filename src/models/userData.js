@@ -8,17 +8,17 @@ const userDataSchema = new Schema(
       required: true,
     },
     techSkills: {
-      type: [Array],
+      type: [String],
       trim: true,
       required: false,
     },
     softSkills: {
-      type: [Array],
+      type: [String],
       trim: true,
       required: false,
     },
     languages: {
-      type: [Array],
+      type: [String],
       trim: true,
       required: false,
     },

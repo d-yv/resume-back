@@ -10,7 +10,7 @@ export const registerUserSchema = celebrate({
 
 export const loginUserSchema = celebrate({
   [Segments.BODY]: Joi.object().keys({
-    email: Joi.string().email().required(),
+    login: Joi.string().required(),
     password: Joi.string().required(),
   }),
 });

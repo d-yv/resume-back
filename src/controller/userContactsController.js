@@ -25,7 +25,10 @@ export const getContactById = async (req, res, next) => {
 
 export const createContact = async (req, res, next) => {
   try {
-    const contact = new UserContacts(req.body);
+    const contact = new UserContacts({
+      ...req.body,
+      userId: req.user._id,
+    });
     await contact.save();
     res.status(201).json(contact);
   } catch (error) {

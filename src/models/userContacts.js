@@ -16,7 +16,7 @@ const userContactsSchema = new Schema(
     email: {
       type: String,
       trim: true,
-      required: true,
+      required: false,
     },
     telegram: {
       type: String,

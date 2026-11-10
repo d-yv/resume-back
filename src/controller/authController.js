@@ -27,9 +27,13 @@ export const registerUser = async (req, res) => {
 };
 
 export const loginUser = async (req, res) => {
-  const { email, password } = req.body;
+  const { login, password } = req.body;
 
-  const user = await User.findOne({ email });
+  const user = await User.findOne({
+    $or: [{ email: login }, { username: login }],
+  });
+  // console.log('User found:', user);
+
   if (!user) {
     throw createHttpError(401, 'Invalid email or password');
   }
@@ -47,7 +51,7 @@ export const loginUser = async (req, res) => {
 };
 
 export const logoutUser = async (req, res) => {
-  // console.log('Пришедшие куки:', req.cookies);
+  // console.log('куки:', req.cookies);
 
   const { sessionId } = req.cookies;
 

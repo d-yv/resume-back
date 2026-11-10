@@ -25,7 +25,22 @@ export const getUserDataById = async (req, res, next) => {
 
 export const createUserData = async (req, res, next) => {
   try {
-    const userData = new UserData(req.body);
+    const bodyData = { ...req.body };
+
+    if (bodyData.languages) {
+      bodyData.languages = bodyData.languages.flat(Infinity);
+    }
+    if (bodyData.techSkills) {
+      bodyData.techSkills = bodyData.techSkills.flat(Infinity);
+    }
+    if (bodyData.softSkills) {
+      bodyData.softSkills = bodyData.softSkills.flat(Infinity);
+    }
+
+    const userData = new UserData({
+      ...bodyData,
+      userId: req.user._id,
+    });
     await userData.save();
     res.status(201).json(userData);
   } catch (error) {
