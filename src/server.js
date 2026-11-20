@@ -9,6 +9,7 @@ import usersRoutes from './routes/usersRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import userContactsRoutes from './routes/userContactsRoutes.js';
 import userDataRoutes from './routes/userDataRoutes.js';
+import userProfilesRoutets from './routes/userProfilesRouters.js';
 import cookieParser from 'cookie-parser';
 
 const app = express();
@@ -27,6 +28,7 @@ app.use(authRoutes);
 app.use(usersRoutes);
 app.use(userContactsRoutes);
 app.use(userDataRoutes);
+app.use(userProfilesRoutets);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
