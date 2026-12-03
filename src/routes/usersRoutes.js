@@ -9,17 +9,34 @@ import {
 } from '../controller/userController.js';
 import { objectIdValidatorSchema } from '../validations/idValidation.js';
 import { userValidationSchema } from '../validations/userValidation.js';
+import { authenticate } from '../middleware/authenticate.js';
 
 const router = Router();
 
 router.get('/users', getAllUsers);
-router.get('/users/:userId', objectIdValidatorSchema, getUserById);
-
 router.post('/users', userValidationSchema, createUser);
 
-router.patch('/users/:id', objectIdValidatorSchema, updateUser);
-router.patch('/users/me/avatar', userValidationSchema, updateUserAvatar);
+router.patch(
+  '/users/me/avatar',
+  authenticate,
+  userValidationSchema,
+  updateUserAvatar,
+);
 
-router.delete('/users/:userId', objectIdValidatorSchema, deleteUser);
+router.get('/users/:userId', objectIdValidatorSchema, getUserById);
+
+router.patch(
+  '/users/:userId',
+  authenticate,
+  objectIdValidatorSchema,
+  updateUser,
+);
+
+router.delete(
+  '/users/:userId',
+  authenticate,
+  objectIdValidatorSchema,
+  deleteUser,
+);
 
 export default router;

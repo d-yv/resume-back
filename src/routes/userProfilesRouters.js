@@ -7,6 +7,6 @@ import {
 const router = Router();
 
 router.get('/profiles', getAllUsersProfiles);
-router.get('/:id/profile', getUserProfileById);
+router.get('/profiles/:userId', getUserProfileById);
 
 export default router;

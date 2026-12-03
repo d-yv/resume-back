@@ -4,7 +4,6 @@ import { User } from '../models/user.js';
 import { UserContacts } from '../models/userContacts.js';
 import { UserData } from '../models/userData.js';
 
-// 1. Галерея карточек всех пользователей (GET /users/profiles)
 export const getAllUsersProfiles = async (req, res, next) => {
   try {
     const previews = await User.aggregate([
